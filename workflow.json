@@ -1,0 +1,68 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Job Description Input", "nodeCategory": "input"},
+      {"id": "recruitment_coordinator", "type": "Agent", "label": "Recruitment Coordinator", "nodeCategory": "agent", "agent_id": "69932d7865a6fa76cd617180"},
+      {"id": "ats_resume_fetcher", "type": "Agent", "label": "ATS Resume Fetcher", "nodeCategory": "agent", "agent_id": "69932d5369d77f23fce52037"},
+      {"id": "resume_analyzer", "type": "Agent", "label": "Resume Analyzer", "nodeCategory": "agent", "agent_id": "69932d650c25ec1b99bc229e"},
+      {"id": "shortlist_generator", "type": "Agent", "label": "Shortlist Generator", "nodeCategory": "agent", "agent_id": "69932d5469d77f23fce52039"},
+      {"id": "hiring_manager_notifier", "type": "Agent", "label": "Hiring Manager Notifier", "nodeCategory": "agent", "agent_id": "69932dae4451bf9cf4bb5753"},
+      {"id": "candidate_followup", "type": "Agent", "label": "Candidate Follow-Up", "nodeCategory": "agent", "agent_id": "69932daec1e19e61c2993dfa"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "recruitment_coordinator"},
+      {"source": "recruitment_coordinator", "target": "ats_resume_fetcher"},
+      {"source": "recruitment_coordinator", "target": "resume_analyzer"},
+      {"source": "recruitment_coordinator", "target": "shortlist_generator"},
+      {"source": "recruitment_coordinator", "target": "hiring_manager_notifier"},
+      {"source": "hiring_manager_notifier", "target": "candidate_followup"}
+    ]
+  },
+  "agents": {
+    "recruitment_coordinator": {
+      "agent_id": "69932d7865a6fa76cd617180",
+      "name": "Recruitment Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": ["69932d5369d77f23fce52037", "69932d650c25ec1b99bc229e", "69932d5469d77f23fce52039"]
+    },
+    "ats_resume_fetcher": {
+      "agent_id": "69932d5369d77f23fce52037",
+      "name": "ATS Resume Fetcher",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "resume_analyzer": {
+      "agent_id": "69932d650c25ec1b99bc229e",
+      "name": "Resume Analyzer",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "shortlist_generator": {
+      "agent_id": "69932d5469d77f23fce52039",
+      "name": "Shortlist Generator",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "hiring_manager_notifier": {
+      "agent_id": "69932dae4451bf9cf4bb5753",
+      "name": "Hiring Manager Notifier Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_CALENDARS"]
+    },
+    "candidate_followup": {
+      "agent_id": "69932daec1e19e61c2993dfa",
+      "name": "Candidate Follow-Up Agent",
+      "type": "independent",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "tools": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS", "GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_CALENDARS"]
+    }
+  }
+}

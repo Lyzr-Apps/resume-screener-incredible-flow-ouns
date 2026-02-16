@@ -1,0 +1,46 @@
+{
+  "agent_name": "Candidate Follow-Up Agent",
+  "agent_id": "69932daec1e19e61c2993dfa",
+  "description": "Emails shortlisted candidates with proposed interview times, handles responses, and books confirmed interviews on Google Calendar.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "emails_sent": "number",
+    "candidates_contacted": [
+      {
+        "candidate_name": "string",
+        "candidate_email": "string",
+        "email_sent": "boolean",
+        "proposed_slots": [
+          {
+            "date": "string",
+            "start_time": "string",
+            "end_time": "string"
+          }
+        ]
+      }
+    ],
+    "calendar_events_created": "number",
+    "followup_status": "string"
+  },
+  "example_response": {
+    "emails_sent": 0,
+    "candidates_contacted": [
+      {
+        "candidate_name": "sample string",
+        "candidate_email": "sample string",
+        "email_sent": false,
+        "proposed_slots": [
+          {
+            "date": "sample string",
+            "start_time": "sample string",
+            "end_time": "sample string"
+          }
+        ]
+      }
+    ],
+    "calendar_events_created": 0,
+    "followup_status": "sample string"
+  }
+}

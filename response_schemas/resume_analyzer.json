@@ -1,0 +1,38 @@
+{
+  "agent_name": "Resume Analyzer",
+  "agent_id": "69932d650c25ec1b99bc229e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "is_independent": false,
+  "managed_agent_ids": [],
+  "tools": [],
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "scorecards": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "candidate_name": {"type": "string"},
+            "candidate_email": {"type": "string"},
+            "skills_match_percent": {"type": "number"},
+            "experience_score": {"type": "number"},
+            "education_fit": {"type": "number"},
+            "cultural_fit": {"type": "number"},
+            "overall_score": {"type": "number"},
+            "strengths": {"type": "array", "items": {"type": "string"}},
+            "gaps": {"type": "array", "items": {"type": "string"}},
+            "summary": {"type": "string"}
+          },
+          "required": ["candidate_name", "candidate_email", "skills_match_percent", "experience_score", "education_fit", "cultural_fit", "overall_score", "strengths", "gaps", "summary"]
+        }
+      },
+      "analysis_status": {"type": "string"},
+      "total_analyzed": {"type": "number"}
+    },
+    "required": ["scorecards", "analysis_status", "total_analyzed"]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "agent_name": "Recruitment Coordinator",
+  "agent_id": "69932d7865a6fa76cd617180",
+  "description": "Orchestrates the resume fetch, analysis, and shortlisting workflow. Routes JD context to sub-agents and aggregates scored shortlist.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "shortlisted_candidates": [
+      {
+        "candidate_name": "string",
+        "candidate_email": "string",
+        "overall_score": "number",
+        "skills_match_percent": "number",
+        "experience_score": "number",
+        "education_fit": "number",
+        "cultural_fit": "number",
+        "strengths": [
+          "string"
+        ],
+        "gaps": [
+          "string"
+        ],
+        "summary": "string",
+        "selection_rationale": "string"
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "candidate_name": "string",
+        "overall_score": "number",
+        "rejection_reason": "string"
+      }
+    ],
+    "total_candidates_fetched": "number",
+    "total_analyzed": "number",
+    "total_shortlisted": "number",
+    "threshold_used": "number",
+    "pipeline_status": "string"
+  },
+  "example_response": {
+    "shortlisted_candidates": [
+      {
+        "candidate_name": "sample string",
+        "candidate_email": "sample string",
+        "overall_score": 0,
+        "skills_match_percent": 0,
+        "experience_score": 0,
+        "education_fit": 0,
+        "cultural_fit": 0,
+        "strengths": [
+          "sample string"
+        ],
+        "gaps": [
+          "sample string"
+        ],
+        "summary": "sample string",
+        "selection_rationale": "sample string"
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "candidate_name": "sample string",
+        "overall_score": 0,
+        "rejection_reason": "sample string"
+      }
+    ],
+    "total_candidates_fetched": 0,
+    "total_analyzed": 0,
+    "total_shortlisted": 0,
+    "threshold_used": 0,
+    "pipeline_status": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

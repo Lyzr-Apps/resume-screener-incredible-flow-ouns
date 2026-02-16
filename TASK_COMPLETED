@@ -1,0 +1,19 @@
+SmartHire - AI-Powered Recruitment Automation System
+Build completed: 2026-02-16
+
+Agents Created:
+1. Recruitment Coordinator (Manager) - 69932d7865a6fa76cd617180
+2. ATS Resume Fetcher (Sub-Agent) - 69932d5369d77f23fce52037
+3. Resume Analyzer (Sub-Agent) - 69932d650c25ec1b99bc229e
+4. Shortlist Generator (Sub-Agent) - 69932d5469d77f23fce52039
+5. Hiring Manager Notifier Agent (Independent) - 69932dae4451bf9cf4bb5753
+6. Candidate Follow-Up Agent (Independent) - 69932daec1e19e61c2993dfa
+
+UI Screens:
+1. Dashboard - KPIs, active roles, recent activity
+2. Job Role Setup - JD input, weight sliders, scoring config
+3. Shortlist Review - Candidate table, expandable scorecards, outreach actions
+4. Interview Tracker - Status-filtered interview cards
+5. Settings - Default configuration
+
+Theme: Heritage Premium (warm cream and amber tones)

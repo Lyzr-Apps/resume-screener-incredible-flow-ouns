@@ -1,0 +1,37 @@
+{
+  "agent_name": "ATS Resume Fetcher",
+  "agent_id": "69932d5369d77f23fce52037",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "is_independent": false,
+  "managed_agent_ids": [],
+  "tools": [],
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "email": {"type": "string"},
+            "phone": {"type": "string"},
+            "current_title": {"type": "string"},
+            "years_experience": {"type": "number"},
+            "education": {"type": "string"},
+            "key_skills": {"type": "array", "items": {"type": "string"}},
+            "work_history": {"type": "string"}
+          },
+          "required": ["name", "email", "phone", "current_title", "years_experience", "education", "key_skills", "work_history"]
+        }
+      },
+      "total_fetched": {"type": "number"},
+      "job_role": {"type": "string"},
+      "fetch_status": {"type": "string"}
+    },
+    "required": ["candidates", "total_fetched", "job_role", "fetch_status"]
+  }
+}

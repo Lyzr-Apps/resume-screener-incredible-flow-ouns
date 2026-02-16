@@ -1,0 +1,58 @@
+{
+  "agent_name": "Recruitment Coordinator",
+  "agent_id": "69932d7865a6fa76cd617180",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": true,
+  "is_independent": false,
+  "managed_agent_ids": [
+    "69932d5369d77f23fce52037",
+    "69932d650c25ec1b99bc229e",
+    "69932d5469d77f23fce52039"
+  ],
+  "tools": [],
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "shortlisted_candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "candidate_name": {"type": "string"},
+            "candidate_email": {"type": "string"},
+            "overall_score": {"type": "number"},
+            "skills_match_percent": {"type": "number"},
+            "experience_score": {"type": "number"},
+            "education_fit": {"type": "number"},
+            "cultural_fit": {"type": "number"},
+            "strengths": {"type": "array", "items": {"type": "string"}},
+            "gaps": {"type": "array", "items": {"type": "string"}},
+            "summary": {"type": "string"},
+            "selection_rationale": {"type": "string"}
+          },
+          "required": ["candidate_name", "candidate_email", "overall_score", "skills_match_percent", "experience_score", "education_fit", "cultural_fit", "strengths", "gaps", "summary", "selection_rationale"]
+        }
+      },
+      "rejected_candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "candidate_name": {"type": "string"},
+            "overall_score": {"type": "number"},
+            "rejection_reason": {"type": "string"}
+          },
+          "required": ["candidate_name", "overall_score", "rejection_reason"]
+        }
+      },
+      "total_candidates_fetched": {"type": "number"},
+      "total_analyzed": {"type": "number"},
+      "total_shortlisted": {"type": "number"},
+      "threshold_used": {"type": "number"},
+      "pipeline_status": {"type": "string"}
+    },
+    "required": ["shortlisted_candidates", "rejected_candidates", "total_candidates_fetched", "total_analyzed", "total_shortlisted", "threshold_used", "pipeline_status"]
+  }
+}

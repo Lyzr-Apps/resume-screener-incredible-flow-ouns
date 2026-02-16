@@ -1,0 +1,34 @@
+{
+  "agent_name": "Hiring Manager Notifier Agent",
+  "agent_id": "69932dae4451bf9cf4bb5753",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "is_independent": true,
+  "managed_agent_ids": [],
+  "tools": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_CALENDARS"],
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "email_sent": {"type": "boolean"},
+      "email_recipient": {"type": "string"},
+      "email_subject": {"type": "string"},
+      "candidates_included": {"type": "number"},
+      "available_slots": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {"type": "string"},
+            "start_time": {"type": "string"},
+            "end_time": {"type": "string"}
+          },
+          "required": ["date", "start_time", "end_time"]
+        }
+      },
+      "notification_status": {"type": "string"}
+    },
+    "required": ["email_sent", "email_recipient", "email_subject", "candidates_included", "available_slots", "notification_status"]
+  }
+}

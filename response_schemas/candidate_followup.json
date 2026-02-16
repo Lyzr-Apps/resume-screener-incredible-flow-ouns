@@ -1,0 +1,44 @@
+{
+  "agent_name": "Candidate Follow-Up Agent",
+  "agent_id": "69932daec1e19e61c2993dfa",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "is_independent": true,
+  "managed_agent_ids": [],
+  "tools": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS", "GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_CALENDARS"],
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "emails_sent": {"type": "number"},
+      "candidates_contacted": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "candidate_name": {"type": "string"},
+            "candidate_email": {"type": "string"},
+            "email_sent": {"type": "boolean"},
+            "proposed_slots": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "date": {"type": "string"},
+                  "start_time": {"type": "string"},
+                  "end_time": {"type": "string"}
+                },
+                "required": ["date", "start_time", "end_time"]
+              }
+            }
+          },
+          "required": ["candidate_name", "candidate_email", "email_sent", "proposed_slots"]
+        }
+      },
+      "calendar_events_created": {"type": "number"},
+      "followup_status": {"type": "string"}
+    },
+    "required": ["emails_sent", "candidates_contacted", "calendar_events_created", "followup_status"]
+  }
+}

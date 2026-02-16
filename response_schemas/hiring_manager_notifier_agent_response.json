@@ -1,0 +1,36 @@
+{
+  "agent_name": "Hiring Manager Notifier Agent",
+  "agent_id": "69932dae4451bf9cf4bb5753",
+  "description": "Sends an email to the hiring manager containing top candidate profiles and scorecards, and checks calendar for available interview slots.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "email_recipient": "string",
+    "email_subject": "string",
+    "candidates_included": "number",
+    "available_slots": [
+      {
+        "date": "string",
+        "start_time": "string",
+        "end_time": "string"
+      }
+    ],
+    "notification_status": "string"
+  },
+  "example_response": {
+    "email_sent": false,
+    "email_recipient": "sample string",
+    "email_subject": "sample string",
+    "candidates_included": 0,
+    "available_slots": [
+      {
+        "date": "sample string",
+        "start_time": "sample string",
+        "end_time": "sample string"
+      }
+    ],
+    "notification_status": "sample string"
+  }
+}

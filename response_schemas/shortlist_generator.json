@@ -1,0 +1,52 @@
+{
+  "agent_name": "Shortlist Generator",
+  "agent_id": "69932d5469d77f23fce52039",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "is_independent": false,
+  "managed_agent_ids": [],
+  "tools": [],
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "shortlisted_candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "candidate_name": {"type": "string"},
+            "candidate_email": {"type": "string"},
+            "overall_score": {"type": "number"},
+            "skills_match_percent": {"type": "number"},
+            "experience_score": {"type": "number"},
+            "education_fit": {"type": "number"},
+            "cultural_fit": {"type": "number"},
+            "strengths": {"type": "array", "items": {"type": "string"}},
+            "gaps": {"type": "array", "items": {"type": "string"}},
+            "summary": {"type": "string"},
+            "selection_rationale": {"type": "string"}
+          },
+          "required": ["candidate_name", "candidate_email", "overall_score", "skills_match_percent", "experience_score", "education_fit", "cultural_fit", "strengths", "gaps", "summary", "selection_rationale"]
+        }
+      },
+      "rejected_candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "candidate_name": {"type": "string"},
+            "overall_score": {"type": "number"},
+            "rejection_reason": {"type": "string"}
+          },
+          "required": ["candidate_name", "overall_score", "rejection_reason"]
+        }
+      },
+      "threshold_used": {"type": "number"},
+      "total_shortlisted": {"type": "number"},
+      "total_rejected": {"type": "number"}
+    },
+    "required": ["shortlisted_candidates", "rejected_candidates", "threshold_used", "total_shortlisted", "total_rejected"]
+  }
+}
